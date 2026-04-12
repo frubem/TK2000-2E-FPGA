@@ -1,0 +1,72 @@
+isto e um experimento bizarro de fazer um tk2000 (mpf II)
+com o double high resolution do apple 2e. 
+
+ha pequena diferenca na organizacao do double high resolution no tk2000 2e
+mas acredito que seja melhor que no apple 2e
+
+tem que consertar as cores mas nao sei os valores para fazer isso
+(vga_controller.vhd)
+
+E possivel desabilitar parte da rom para liberar espaco para I/O, ou seja
+restaurar a estrutura de slots que existe no apple 2p e 2e atraves de IOMAP.
+entretanto, a rom do tk2000 nao esta pronta para isso. vai travar o computator.
+seria necessario reescrever a rom do tk2000 para isso. novamente, nao sei 
+programar assembler 6502
+
+foi introduzido um language card igual ao do apple 2p / 2e no tk2000. O controle
+e igual. agora podemos ter o controle da memoria entre C100 - FFFF de duas formas:
+pelo modo tradicional do TK2000 e pelo modo do apple 2p / 2e. entretanto, por motivo
+que nao consigo explicar, se sintetizo o language card no slot 0 do apple 2p / 2e ele
+nao funciona. acredito que exista alguma coisa na rom do tk2000 que acesse essa area.
+o language card foi sintetizado no slot 2.
+
+a saturn 128k foi sintetizada no slot 3. Originalmente no tk2000 128k ela ficava
+localizada no slot 0. novamente, nao consigo explicar, se sintetizo no slot 0, nao
+funciona. acredito que exista alguma coisa na rom do tk2000 que acesse essa area e
+talvez o controle da saturn 128 k do tk2000 seja ligeiramente diferente da original.
+
+soft switches tk2000 2e
+
+  DISK_DISABLE   -- C040/41 -- 0 - habilita / 1 - desabilita interface de disco. nao existe no tk2000 original
+  IOMAP          -- C042/43 -- 0 - C000 -> C0FF / 1 - C000 -> CFFF. nao existe no tk2000 original 
+  VIDEOMAP       -- C044/45 -- muda a localizacao da pagina 2 de video para de A000h para 4000h (igual ao do apple 2p). nao existe no tk2000 original
+  MAINAUX        -- C046/47 -- alterna entre memoria principal e memoria auxiliar 0 - main, 1 - aux -- altzp do apple 2e
+  DHGR           -- C048/49 -- alterna para dupla alta resolucao 0 - alta resolucao, 1 - dupla alta resolucao
+  VIDEO_MAINAUX  -- C04A/4B -- 0 - paginas de video na memoria principal, 1 - paginas de video na memoria auxiliar
+  RAMRD          -- C04C/4D -- RAMRD do apple2e
+  RAMWR          -- C04E/4F -- RAMWRT do apple2e
+
+soft switches status tk2000 2e
+
+  DISK_DISABLE   -- C000 
+  IOMAP          -- C001 
+  VIDEOMAP       -- C002
+  MAINAUX        -- C003 
+  DHGR           -- C004 
+  VIDEO_MAINAUX  -- C005 
+  RAMRD          -- C006 
+  RAMWR          -- C007 
+
+soft switches tk 2000
+  
+  COLOR_MODE     -- C050/51 -- TEXT_MODE no apple2e
+  MOTOR_A        -- C052/53 -- MIXED_MODE no apple2e
+  PAGE2          -- C054/55 -- igual no apple2e
+  MOTOR_B        -- C056/57 -- HIRES_mode no apple2e
+  LPT_STB        -- C058/59 -- ANNUNCIATOR0 no apple2e
+  ROMRAM_SELECT  -- C05A/5B -- ANNUNCIATOR1 no apple2e
+  RESERVED       -- C05C/5D -- ANNUNCIATOR2 no apple2e 
+  CONTROL        -- C05E/5F -- ANNUNCIATOR3 no apple2e 
+
+soft switches status  tk 2000
+
+  COLOR_MODE     -- C008
+  RESERVED       -- C009
+  PAGE2          -- C00A
+  RESERVED       -- C00B
+  RESERVED       -- C00C
+  ROMRAM_SELECT  -- C00D
+  VBL            -- C00E -- apagamento vertical
+  CONTROL        -- C00F
+
+

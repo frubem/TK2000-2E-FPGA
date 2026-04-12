@@ -1,0 +1,59 @@
+;PALASM Design Description
+
+;---------------------------------- Declaration Segment ------------
+TITLE:  MPF-II HAL14L8 REPLACEMENT    
+PATTERN  
+REVISION: 1 
+AUTHOR: LAK   
+COMPANY  
+DATE     07/03/04
+
+CHIP  _MPF2  PAL20V8
+
+;---------------------------------- PIN Declarations ---------------
+PIN  1          CLK1                                               ;       
+PIN  2          A15                                              ;       
+PIN  3          A14                                              ;       
+PIN  4          A13                                              ;       
+PIN  5          A12                                              ;       
+PIN  6          A11                                              ;       
+PIN  7          A10                                              ;       
+PIN  8          A9                                               ;       
+PIN  9          A8                                               ;       
+PIN  10         PAGE1                                            ;IN      
+PIN  11         INH                                              ;IN       
+PIN  12         GND                                              ;       
+PIN  13         RAMSW                                            ;IN       
+PIN  14         USER1                                            ;IN       
+PIN  15         NC                                               ;       
+PIN  16         NC                                               ;       
+PIN  17         DEVSEL                                           ;OUT       
+PIN  18         IOSTROBE                                         ;OUT       
+PIN  19         IOSEL                                            ;OUT       
+PIN  20         ROM1                                             ;OUT       
+PIN  21         ROM2                                             ;OUT       
+PIN  22         ECAS                                             ;OUT       
+PIN  23         NC                                               ;SHORTED TO PIN 19       
+PIN  24         VCC                                              ;       
+
+;----------------------------------- Boolean Equation Segment ------
+;FOR MPF-II only
+;PAGE1 SW ?
+;ECAS low for ram < C000 and C100-FFFF
+;     high for eprom access
+;     low when accessing IO area C0xx 
+;IOSEL must be at C0xx ,should not disable by USER1
+
+EQUATIONS
+/ROM1= /CLK1*INH*/RAMSW*A15*A14*/A13            
+       */(/CLK1*A15*A14*/A13*/A12*/A11*/A10*/A9*/A8)    ; NOT C0xx
+/ROM2= /CLK1*INH*/RAMSW*A15*A14*A13                     ;Exxx
+/IOSTROBE= /CLK1*INH*A15*A14*/A13*/A12*A11              ;C8xx-CFFF 2K
+/IOSEL=  /CLK1*A15*A14*/A13*/A12*/A11*/A10*/A9*/A8;C0xx
+/DEVSEL= /CLK1*USER1*A15*A14*/A13*/A12*/A11*/A10*/A9*/A8;C0xx 
+/ECAS= ROM1*ROM2*IOSEL + RAMSW*IOSEL                    ;C100-FFFF
+
+;----------------------------------- Simulation Segment ------------
+SIMULATION
+
+;-------------------------------------------------------------------

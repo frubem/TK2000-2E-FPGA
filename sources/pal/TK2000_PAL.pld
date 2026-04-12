@@ -1,0 +1,59 @@
+Name     TK2000_PAL;
+PartNo   1;
+Date     Oct 2022;
+Revision 1;
+Designer Victor Trucco;
+Company  victortrucco.com;
+Assembly None;
+Location u41;
+Device   G16V8AS;
+
+/** Inputs **/
+pin  1 = PHA1;
+pin  2 = A15;
+pin  3 = A14;
+pin  4 = A13;
+pin  5 = A12;
+pin  6 = A11;
+pin  7 = A10;
+pin  8 = A9;
+pin  9 = A8;
+pin  11 = EXTM;
+pin  12 = MAP;
+pin  13 = IODIS;
+pin  18 = inp_CAS;    /* soldered with CAS    pin 17*/
+pin  19 = inp_devsel; /* soldered with DEVSEL pin 14*/
+
+/** Outputs **/
+pin 14 = DEVSEL;  
+pin 15 = ROM1_CS;  
+pin 16 = ROM2_CS;  
+pin 17 = CAS;  
+
+/** Equations **/
+!CAS = PHA1                #
+       !A15 & EXTM         #
+       !A14 & EXTM         #
+       inp_devsel & MAP & EXTM;
+    
+!ROM2_CS = !PHA1 & !A15 & A14 & A13 & inp_devsel;
+
+!ROM1_CS = !PHA1 & EXTM & A15 & A14 & !A13 & !MAP & inp_devsel #
+           !PHA1 & EXTM & A15 & A14 &  A13 & !MAP ;
+
+!DEVSEL = !PHA1 & IODIS & A15 & A14 & !A13 & !A12 & !A11 & !A10 & !A9 & !A8;
+
+/*
+DEVSEL = !PHA1 & !A15 & !A14 & !A12 & EXTM & IODIS & inp_devsel #
+         !PHA1 & !A15 & !A14 & EXTM & IODIS & !inp_CAS & inp_devsel;
+
+ROM1_CS = !A15 & !A14 & A13 & A12 & A11 & A10 & A9 & A8 & EXTM & !MAP & inp_devsel;
+
+ROM2_CS = !EXTM & inp_devsel  # 
+          !PHA1 & A15 & inp_devsel # 
+          !PHA1 & A14 & inp_devsel # 
+          !PHA1 & !IODIS & !inp_CAS & inp_devsel;
+
+CAS = !A15 & A14 & !A12 & EXTM & !inp_CAS & inp_devsel;
+*/
+
