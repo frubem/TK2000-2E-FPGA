@@ -36,7 +36,7 @@ that I can't explain, if I synthesize the Saturn card in slot 0 of the Apple 2p/
 doesn't work. I believe there is something in the TK-2000 ROM that accesses this area.
 - It is possible to disable part of the ROM to free up space for I/O, that is to restore the slot structure that exists in the Apple 2p and 2e
 - Double High Resolution Graphics
-- Now we can read the status of soft 
+- Now we can read the status of soft switches
 
 ## Soft switches
 
